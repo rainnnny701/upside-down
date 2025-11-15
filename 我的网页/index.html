@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>rain的怪奇物语小站</title>
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <style>
+            body{margin:0;background:#111;color:#e50914;font-family:Arial;text-align:center;}
+            header{font-size:2.5em;text-shadow: 0 0 10px #e50914;margin:20px 0;}
+            section img{width:90%;max-width:600px;margin:10px 0;}
+            button{background:#e50914;color:#111;border:0;padding:10px 20px;font-size:1.2em;cursor:pointer;}
+            input{padding:8px;font-size:1em;width:120px;}
+        </style>
+    </head>
+    <div>
+         <div id="mask" style="position:fixed; inset:0;background:#000; color:#e50914;display:flex;flex-direction: column;align-items: justify-content:center;z-index: 999;"> 
+         <h2>点击屏幕解锁音效</h2>
+         <button onclick="unlock()">进入逆世界</button>
+         </div>
+
+        <header>STRANGER THINGS</header>
+<!--四季海报动画-->
+<h3>四季海报</h3>
+<div class="center" style="display:flex;justify-content: center;">
+    <div class="scroll">
+        <img src="season1.png" alt="S1">
+        <img src="season2.png" alt="S2">
+        <img src="season3.png" alt="S3">
+        <img src="season4.png" alt="S4">
+    </div>
+</div>
+
+
+
+<style>
+    /*横向滚动＋顺滑*/
+    .scroll{
+        display:flex;
+        overflow-x: auto;
+        scroll-behavior: smooth;
+        gap: 10px;
+        padding:10px;
+    }
+    .scroll img{
+        height: 500px;
+        border-radius:8px;
+        cursor: pointer;
+        transition: transform 0.3s ease; /*悬停动画*/
+    }
+    .scroll img:hover{
+        transform: scale(1.05);
+    }
+</style>
+
+        <section>
+            <p>1983年,印第安纳州的霍金斯小镇,失踪案打破了宁静。</p>
+            <img src="header.jpg" alt="海报">
+
+            <P>拥有超能力的女孩ELeven,成为拯救朋友的关键。</P>
+            <img src="eleven.jpg" alt="11">
+
+            <P>来自'颠倒世界'的Demogorgon,潜伏在黑暗中。</P>
+            <img src="demogorgon.jpg" alt="魔狗">
+        </section>
+        <!--自动播放静音视频（第一次点击后响）-->
+        <h4>希望这段视频（主要是第四季的内容）能让你更好了解怪奇物语~</h4>
+        <video id="trailer" src="trailer.mp4" muted loop controls width="90%" max-width="800px"></video>
+        
+        <!--群像主角-->
+        <h3>主角群像</h3>
+        <div class="center">
+            <div class="grid">
+            <img src="图片1.jpg" alt="Group1" width="1000" onclick="window.open(this.src)">
+            <img src="图片2.jpg" alt="Group2" width="1000" onclick="window.open(this.src)">
+            <img src="图片6.jpg" alt="Group6" width="1000"onclick="window.open(this.src)">
+            <img src="图片3.jpg" alt="Group3" width='1000' onclick="window.open(this.src)">
+            <img src="图片5.jpg" alt="Group5" width="1000" onclick="window.open(this.src)">
+
+        </div>
+
+        
+
+        <!--打字互动-->
+        <h3>你想进入异世界吗?</h3>
+        <input id="answer" placeholder="输入 YES 或 NO">
+        <button onclick="checkAnswer()">确认</button>
+        <p id="result"></p>
+
+        <script>
+            function checkAnswer(){
+                const ans =document.getElementById('answer').value.trim().toUpperCase();
+                const res =document.getElementById('result');
+                const bgm =document.getElementById('bgm');
+                
+                if (ans==='YES'){
+                    res.innerText ='The gate was openned. Run!';
+                    res.style.color ='#ff0000';
+                    document.body.style.background='#000';
+                    setTimeout(()=> document.body.style.background = '#111',2000);
+                } else if (ans==='NO') {
+                    res.innerText ='It\'s okay to be scared, but we\'re here together.';
+                    res.style.color='#00ff00';
+                } else{
+                    res.innerText ='请只输入 YES 或 NO';
+                    res.style.color ='#ffa500';
+                }
+            }
+            document.addEventListener('click',function firstClick(){
+                unlock();
+                document.removeEventListener('click',firstClick);
+            },{once:true});
+            function unlock(){
+                const mask = document.getElementById('mask');
+                mask.style.display = 'none';
+                const bgm =document.getElementById('bgm');
+                bgm.loop =true;
+                bgm.volume = 0.4;
+                bgm.muted = false;
+            bgm.play().catch(e => console.log('被拦截：',e));
+               
+            }
+        </script>
+        <audio id='bgm'src="bgm.mp3"loop muted></audio>
+        
+        <!--我们的故事未完待续-->
+        <div class="footer">
+            网页制作未完待续~一起期待将于2025.11.26播出的怪奇第五季吧！还没看怪奇物语都快去看！
+        </div>
+
+    <!--署名-->
+    <div class="footer" style="margin-top: 40px;font-size: 0.9em;text-align: center;color:#666;">
+        一点一点敲出来的 by rain /2025.11.16
+    </div>
+    </body>
+</html>
